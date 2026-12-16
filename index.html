@@ -452,15 +452,15 @@
         <p id="project-count-label" class="text-xs text-text-muted shrink-0">Showing 9 featured works of 21 — click any project for full case study</p>
       </div>
 
-      <!-- Clean Single-Row Category Filter Pills -->
-      <div class="flex flex-wrap items-center gap-2" id="project-filters">
-        <button type="button" class="filter-btn whitespace-nowrap px-4 py-2 rounded-full text-xs font-semibold bg-accent-electric text-surface-onyx transition-all duration-200" data-filter="all">Featured (9)</button>
-        <button type="button" class="filter-btn whitespace-nowrap px-4 py-2 rounded-full text-xs font-semibold liquid-pill text-text-muted hover:text-text-pure transition-all duration-200" data-filter="healthcare">Healthcare &amp; Medical</button>
-        <button type="button" class="filter-btn whitespace-nowrap px-4 py-2 rounded-full text-xs font-semibold liquid-pill text-text-muted hover:text-text-pure transition-all duration-200" data-filter="social">Social Media</button>
-        <button type="button" class="filter-btn whitespace-nowrap px-4 py-2 rounded-full text-xs font-semibold liquid-pill text-text-muted hover:text-text-pure transition-all duration-200" data-filter="branding">Branding &amp; Identity</button>
-        <button type="button" class="filter-btn whitespace-nowrap px-4 py-2 rounded-full text-xs font-semibold liquid-pill text-text-muted hover:text-text-pure transition-all duration-200" data-filter="print">Brochures &amp; Print</button>
-        <button type="button" class="filter-btn whitespace-nowrap px-4 py-2 rounded-full text-xs font-semibold liquid-pill text-text-muted hover:text-text-pure transition-all duration-200" data-filter="uiux">UI/UX &amp; Web</button>
-        <button type="button" class="filter-btn whitespace-nowrap px-4 py-2 rounded-full text-xs font-semibold liquid-pill text-text-muted hover:text-text-pure transition-all duration-200" data-filter="marketing">Marketing &amp; Ads</button>
+      <!-- Clean Symmetrical Mobile Grid & Single-Row Desktop Filter Pills -->
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:flex lg:flex-wrap items-center gap-2" id="project-filters">
+        <button type="button" class="filter-btn col-span-2 sm:col-span-1 text-center whitespace-nowrap px-4 py-2.5 lg:py-2 rounded-full text-xs font-semibold bg-accent-electric text-surface-onyx transition-all duration-200" data-filter="all">Featured (9)</button>
+        <button type="button" class="filter-btn text-center whitespace-nowrap px-3 sm:px-4 py-2.5 lg:py-2 rounded-full text-xs font-semibold liquid-pill text-text-muted hover:text-text-pure transition-all duration-200" data-filter="healthcare">Healthcare &amp; Medical</button>
+        <button type="button" class="filter-btn text-center whitespace-nowrap px-3 sm:px-4 py-2.5 lg:py-2 rounded-full text-xs font-semibold liquid-pill text-text-muted hover:text-text-pure transition-all duration-200" data-filter="social">Social Media</button>
+        <button type="button" class="filter-btn text-center whitespace-nowrap px-3 sm:px-4 py-2.5 lg:py-2 rounded-full text-xs font-semibold liquid-pill text-text-muted hover:text-text-pure transition-all duration-200" data-filter="branding">Branding &amp; Identity</button>
+        <button type="button" class="filter-btn text-center whitespace-nowrap px-3 sm:px-4 py-2.5 lg:py-2 rounded-full text-xs font-semibold liquid-pill text-text-muted hover:text-text-pure transition-all duration-200" data-filter="print">Brochures &amp; Print</button>
+        <button type="button" class="filter-btn text-center whitespace-nowrap px-3 sm:px-4 py-2.5 lg:py-2 rounded-full text-xs font-semibold liquid-pill text-text-muted hover:text-text-pure transition-all duration-200" data-filter="uiux">UI/UX &amp; Web</button>
+        <button type="button" class="filter-btn text-center whitespace-nowrap px-3 sm:px-4 py-2.5 lg:py-2 rounded-full text-xs font-semibold liquid-pill text-text-muted hover:text-text-pure transition-all duration-200" data-filter="marketing">Marketing &amp; Ads</button>
       </div>
     </div>
 
@@ -532,11 +532,11 @@
         </p>
 
 
-        <div class="flex flex-wrap gap-2.5 pt-1">
-          <span class="px-3.5 py-1.5 rounded-full liquid-pill text-xs font-medium text-text-pure">Healthcare &amp; Clinical Campaigns</span>
-          <span class="px-3.5 py-1.5 rounded-full liquid-pill text-xs font-medium text-text-pure">UI/UX &amp; Figma Systems</span>
-          <span class="px-3.5 py-1.5 rounded-full liquid-pill text-xs font-medium text-text-pure">Print &amp; OOH Production</span>
-          <span class="px-3.5 py-1.5 rounded-full liquid-pill text-xs font-medium text-text-pure">Brand Storytelling</span>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:flex lg:flex-wrap gap-2.5 pt-1">
+          <span class="px-3.5 py-2 rounded-full liquid-pill text-xs font-medium text-text-pure text-center">Healthcare &amp; Clinical Campaigns</span>
+          <span class="px-3.5 py-2 rounded-full liquid-pill text-xs font-medium text-text-pure text-center">UI/UX &amp; Figma Systems</span>
+          <span class="px-3.5 py-2 rounded-full liquid-pill text-xs font-medium text-text-pure text-center">Print &amp; OOH Production</span>
+          <span class="px-3.5 py-2 rounded-full liquid-pill text-xs font-medium text-text-pure text-center">Brand Storytelling</span>
         </div>
       </div>
     </div>
@@ -617,7 +617,7 @@
             <span class="w-2 h-2 rounded-full bg-sky-400"></span>
             <span>Design Software</span>
           </h3>
-          <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-2 gap-3.5">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
             <div class="p-4 rounded-xl bg-surface-onyx/80 border border-white/10 hover:border-blue-400/50 transition-all flex items-center gap-3 group">
               <div class="w-10 h-10 rounded-lg bg-blue-500/15 border border-blue-500/35 flex items-center justify-center text-blue-400 font-bold text-base shrink-0 group-hover:scale-105 transition-transform">Ps</div>
               <div>
