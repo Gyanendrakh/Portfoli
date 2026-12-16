@@ -190,21 +190,24 @@
       opacity: 0;
       visibility: hidden;
       pointer-events: none;
-      transition: opacity 0.35s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.35s ease;
+      transform: translateY(-10px) scale(0.97);
+      transform-origin: top right;
+      transition: opacity 0.25s ease, transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.25s ease;
     }
     #mobile-menu-overlay.is-open {
       opacity: 1;
       visibility: visible;
       pointer-events: auto;
+      transform: translateY(0) scale(1);
     }
     .mobile-menu-item {
       opacity: 0;
-      transform: translateY(18px);
-      transition: opacity 0.38s cubic-bezier(0.22, 1, 0.36, 1), transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), color 0.2s ease;
+      transform: translateX(8px);
+      transition: opacity 0.25s ease, transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease;
     }
     #mobile-menu-overlay.is-open .mobile-menu-item {
       opacity: 1;
-      transform: translateY(0);
+      transform: translateX(0);
     }
 
     /* Hero Futuristic Portrait Blend & Neon Rim */
@@ -281,62 +284,65 @@
       </div>
     </div>
   </header>
-  <!-- Full-Screen Futuristic Mobile Navigation Overlay -->
-  <div id="mobile-menu-overlay" role="dialog" aria-modal="true" aria-label="Mobile Navigation" class="fixed inset-0 z-50 md:hidden bg-[#07080E]/95 backdrop-blur-2xl flex flex-col justify-between px-6 pt-24 pb-8 overflow-y-auto">
-    <!-- Ambient Purple & Electric Blue Glow -->
-    <div class="pointer-events-none fixed inset-0 overflow-hidden">
-      <div class="absolute -top-24 -left-24 w-72 h-72 rounded-full bg-purple-600/25 blur-[110px]"></div>
-      <div class="absolute bottom-10 -right-20 w-72 h-72 rounded-full bg-cyan-500/20 blur-[110px]"></div>
+  <!-- Compact Glassmorphic Mobile Navigation Card -->
+  <div id="mobile-menu-overlay" role="dialog" aria-modal="true" aria-label="Mobile Navigation" class="fixed top-[4.5rem] right-4 z-[65] md:hidden w-[calc(100vw-2rem)] max-w-[280px] rounded-2xl bg-[#0A0C16]/95 backdrop-blur-2xl border border-purple-400/30 shadow-[0_20px_50px_rgba(0,0,0,0.65)] p-3">
+    <div id="mobile-menu-panel" class="flex flex-col gap-1">
+      <a href="#hero" class="mobile-nav-link mobile-menu-item flex items-center gap-3 px-3 py-2 rounded-xl hover:bg-white/[0.07] transition-all" style="transition-delay: 25ms">
+        <span class="w-7 h-7 rounded-lg bg-purple-500/15 border border-purple-400/30 flex items-center justify-center text-accent-electric shrink-0">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        </span>
+        <span class="font-display text-sm font-semibold text-text-pure">Home</span>
+      </a>
+      <a href="#about" class="mobile-nav-link mobile-menu-item flex items-center gap-3 px-3 py-2 rounded-xl hover:bg-white/[0.07] transition-all" style="transition-delay: 50ms">
+        <span class="w-7 h-7 rounded-lg bg-purple-500/15 border border-purple-400/30 flex items-center justify-center text-accent-electric shrink-0">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        </span>
+        <span class="font-display text-sm font-semibold text-text-pure">About</span>
+      </a>
+      <a href="#work" class="mobile-nav-link mobile-menu-item flex items-center gap-3 px-3 py-2 rounded-xl hover:bg-white/[0.07] transition-all" style="transition-delay: 75ms">
+        <span class="w-7 h-7 rounded-lg bg-purple-500/15 border border-purple-400/30 flex items-center justify-center text-accent-electric shrink-0">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg>
+        </span>
+        <span class="font-display text-sm font-semibold text-text-pure">Portfolio</span>
+      </a>
+      <a href="#skills" class="mobile-nav-link mobile-menu-item flex items-center gap-3 px-3 py-2 rounded-xl hover:bg-white/[0.07] transition-all" style="transition-delay: 100ms">
+        <span class="w-7 h-7 rounded-lg bg-purple-500/15 border border-purple-400/30 flex items-center justify-center text-accent-electric shrink-0">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19 7-7 3 3-7 7-3-3z"/><path d="m18 13-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="m2 2 7.586 7.586"/><circle cx="11" cy="11" r="2"/></svg>
+        </span>
+        <span class="font-display text-sm font-semibold text-text-pure">Skills</span>
+      </a>
+      <a href="#resume" class="mobile-nav-link mobile-menu-item flex items-center gap-3 px-3 py-2 rounded-xl hover:bg-white/[0.07] transition-all" style="transition-delay: 125ms">
+        <span class="w-7 h-7 rounded-lg bg-purple-500/15 border border-purple-400/30 flex items-center justify-center text-accent-electric shrink-0">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="7" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+        </span>
+        <span class="font-display text-sm font-semibold text-text-pure">Experience</span>
+      </a>
+      <a href="#certificates" class="mobile-nav-link mobile-menu-item flex items-center gap-3 px-3 py-2 rounded-xl hover:bg-white/[0.07] transition-all" style="transition-delay: 150ms">
+        <span class="w-7 h-7 rounded-lg bg-purple-500/15 border border-purple-400/30 flex items-center justify-center text-accent-electric shrink-0">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>
+        </span>
+        <span class="font-display text-sm font-semibold text-text-pure">Certifications</span>
+      </a>
+      <a href="#contact" class="mobile-nav-link mobile-menu-item flex items-center gap-3 px-3 py-2 rounded-xl bg-gradient-to-r from-purple-500/20 to-cyan-500/20 border border-cyan-400/30 hover:brightness-110 transition-all mt-1" style="transition-delay: 175ms">
+        <span class="w-7 h-7 rounded-lg bg-cyan-500/20 flex items-center justify-center text-cyan-300 shrink-0">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+        </span>
+        <span class="font-display text-sm font-bold text-cyan-200">Contact</span>
+      </a>
     </div>
 
-    <div id="mobile-menu-panel" class="relative z-10 flex flex-col gap-2 my-auto max-w-md w-full mx-auto">
-      <a href="#hero" class="mobile-nav-link mobile-menu-item group flex items-baseline gap-4 py-2.5 border-b border-white/[0.06]" style="transition-delay: 40ms">
-        <span class="font-display text-xs font-bold text-accent-electric/80">01</span>
-        <span class="font-display text-3xl font-bold text-text-pure group-hover:text-accent-electric group-hover:translate-x-2 transition-all">Home</span>
-      </a>
-      <a href="#about" class="mobile-nav-link mobile-menu-item group flex items-baseline gap-4 py-2.5 border-b border-white/[0.06]" style="transition-delay: 90ms">
-        <span class="font-display text-xs font-bold text-accent-electric/80">02</span>
-        <span class="font-display text-3xl font-bold text-text-pure group-hover:text-accent-electric group-hover:translate-x-2 transition-all">About</span>
-      </a>
-      <a href="#work" class="mobile-nav-link mobile-menu-item group flex items-baseline gap-4 py-2.5 border-b border-white/[0.06]" style="transition-delay: 140ms">
-        <span class="font-display text-xs font-bold text-accent-electric/80">03</span>
-        <span class="font-display text-3xl font-bold text-text-pure group-hover:text-accent-electric group-hover:translate-x-2 transition-all">Portfolio</span>
-      </a>
-      <a href="#skills" class="mobile-nav-link mobile-menu-item group flex items-baseline gap-4 py-2.5 border-b border-white/[0.06]" style="transition-delay: 190ms">
-        <span class="font-display text-xs font-bold text-accent-electric/80">04</span>
-        <span class="font-display text-3xl font-bold text-text-pure group-hover:text-accent-electric group-hover:translate-x-2 transition-all">Skills</span>
-      </a>
-      <a href="#resume" class="mobile-nav-link mobile-menu-item group flex items-baseline gap-4 py-2.5 border-b border-white/[0.06]" style="transition-delay: 240ms">
-        <span class="font-display text-xs font-bold text-accent-electric/80">05</span>
-        <span class="font-display text-3xl font-bold text-text-pure group-hover:text-accent-electric group-hover:translate-x-2 transition-all">Experience</span>
-      </a>
-      <a href="#certificates" class="mobile-nav-link mobile-menu-item group flex items-baseline gap-4 py-2.5 border-b border-white/[0.06]" style="transition-delay: 290ms">
-        <span class="font-display text-xs font-bold text-accent-electric/80">06</span>
-        <span class="font-display text-3xl font-bold text-text-pure group-hover:text-accent-electric group-hover:translate-x-2 transition-all">Certifications</span>
-      </a>
-      <a href="#contact" class="mobile-nav-link mobile-menu-item group flex items-baseline gap-4 py-2.5" style="transition-delay: 340ms">
-        <span class="font-display text-xs font-bold text-cyan-400">07</span>
-        <span class="font-display text-3xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-accent-electric to-cyan-300 group-hover:translate-x-2 transition-all">Contact</span>
+    <div class="mt-2.5 pt-2.5 border-t border-white/10 flex items-center justify-between gap-2 px-1 mobile-menu-item" style="transition-delay: 200ms">
+      <a href="mailto:gyanendraluwangcha@gmail.com" class="text-[11px] text-text-muted hover:text-text-pure truncate">gyanendraluwangcha@gmail.com</a>
+      <a href="https://www.linkedin.com" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-white/[0.06] border border-white/10 text-[11px] font-semibold text-cyan-300 shrink-0">
+        in
       </a>
     </div>
-
-    <!-- Bottom Area -->
-    <div class="relative z-10 max-w-md w-full mx-auto pt-6 mt-4 border-t border-white/10 flex flex-col gap-3 mobile-menu-item" style="transition-delay: 380ms">
-      <p class="text-xs font-semibold uppercase tracking-widest text-accent-electric">Let's Create Something Great</p>
-      <div class="flex flex-wrap items-center justify-between gap-3">
-        <a href="mailto:gyanendraluwangcha@gmail.com" class="text-xs sm:text-sm text-text-muted hover:text-text-pure transition-colors break-all">
-          gyanendraluwangcha@gmail.com
-        </a>
-        <a href="https://www.linkedin.com" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full liquid-pill text-xs font-semibold text-text-pure hover:border-accent-electric">
-          <svg class="w-3.5 h-3.5 text-cyan-400" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77Z"/></svg>
-          <span>LinkedIn</span>
-        </a>
-      </div>
-    </div>
+  </div>
+  </div>
   </div>
 
   <!-- Hero Section -->
-  <section class="relative w-full overflow-hidden bg-gradient-to-br from-[#070812] via-[#090C18] to-[#070A15] border-b border-white/[0.06]" id="hero">
+  <section class="relative w-full overflow-hidden" id="hero">
     <!-- Futuristic Ambient Purple & Cyan Lighting -->
     <div class="pointer-events-none absolute inset-0 overflow-hidden">
       <div class="absolute -top-28 left-[-8%] w-[480px] h-[480px] rounded-full bg-purple-600/20 blur-[135px]"></div>
@@ -2105,8 +2111,7 @@
       if (!mobileMenuOverlay || !mobileMenuBtn) return;
       mobileMenuOverlay.classList.toggle('is-open', isOpen);
       mobileMenuBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
-      document.documentElement.classList.toggle('overflow-hidden', isOpen);
-      document.body.classList.toggle('overflow-hidden', isOpen);
+
     }
 
     if (mobileMenuBtn && mobileMenuOverlay) {
@@ -2115,10 +2120,22 @@
         setMobileMenuOpen(!isOpen);
       });
       document.querySelectorAll('.mobile-nav-link').forEach((link) => {
-        link.addEventListener('click', () => setMobileMenuOpen(false));
+        link.addEventListener('click', (e) => {
+          const targetId = link.getAttribute('href');
+          setMobileMenuOpen(false);
+          if (targetId && targetId.startsWith('#')) {
+            const targetEl = document.querySelector(targetId);
+            if (targetEl) {
+              e.preventDefault();
+              setTimeout(() => {
+                targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+              }, 80);
+            }
+          }
+        });
       });
-      mobileMenuOverlay.addEventListener('click', (e) => {
-        if (mobileMenuPanel && !mobileMenuPanel.contains(e.target) && !e.target.closest('a')) {
+      document.addEventListener('click', (e) => {
+        if (mobileMenuOverlay.classList.contains('is-open') && !mobileMenuOverlay.contains(e.target) && !mobileMenuBtn.contains(e.target)) {
           setMobileMenuOpen(false);
         }
       });
@@ -2242,8 +2259,123 @@
         }
       });
     }
+  </script>
+
+  <!-- Floating AI Portfolio Assistant (Bottom-Right Corner) -->
+  <div id="ai-assistant-root" class="fixed bottom-5 right-5 z-40 flex flex-col items-end gap-3">
+    <div id="ai-chat-panel" style="display: none;" class="w-[calc(100vw-2.5rem)] max-w-[350px] rounded-2xl bg-[#0A0C16]/95 backdrop-blur-2xl border border-purple-400/35 shadow-[0_24px_60px_rgba(0,0,0,0.7)] overflow-hidden flex-col">
+      <div class="px-4 py-3 bg-gradient-to-r from-purple-600/25 via-indigo-600/20 to-cyan-500/20 border-b border-white/10 flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5">
+          <span class="w-8 h-8 rounded-xl bg-gradient-to-br from-purple-500 to-cyan-400 flex items-center justify-center text-white shadow-md">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg>
+          </span>
+          <div>
+            <p class="font-display text-xs font-bold text-text-pure">GS Studio AI Assistant</p>
+            <p class="text-[10px] text-cyan-300 flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400 inline-block"></span> Ask about Gyanendra's work</p>
+          </div>
+        </div>
+        <button id="ai-close-btn" type="button" aria-label="Close AI Assistant" class="w-7 h-7 rounded-full hover:bg-white/10 text-text-muted hover:text-text-pure flex items-center justify-center transition-colors">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+
+      <div id="ai-messages" class="p-3.5 max-h-[260px] overflow-y-auto flex flex-col gap-2.5 text-xs leading-relaxed">
+        <div class="self-start max-w-[88%] rounded-2xl rounded-tl-sm bg-white/[0.06] border border-white/10 px-3.5 py-2.5 text-text-pure">
+          Hi! I'm Gyanendra's portfolio assistant. Ask me about his 4 years of experience, healthcare &amp; UI/UX projects, software toolkit, or how to hire him.
+        </div>
+      </div>
+
+      <div class="px-3 pb-2 flex flex-wrap gap-1.5">
+        <button type="button" class="ai-quick-btn px-2.5 py-1 rounded-full bg-purple-500/15 border border-purple-400/30 text-[10px] font-semibold text-purple-200 hover:bg-purple-500/30 transition-colors" data-q="Experience">4 Yrs Experience</button>
+        <button type="button" class="ai-quick-btn px-2.5 py-1 rounded-full bg-purple-500/15 border border-purple-400/30 text-[10px] font-semibold text-purple-200 hover:bg-purple-500/30 transition-colors" data-q="Skills & Software">Skills &amp; Tools</button>
+        <button type="button" class="ai-quick-btn px-2.5 py-1 rounded-full bg-purple-500/15 border border-purple-400/30 text-[10px] font-semibold text-purple-200 hover:bg-purple-500/30 transition-colors" data-q="Resume">Resume PDF</button>
+        <button type="button" class="ai-quick-btn px-2.5 py-1 rounded-full bg-cyan-500/15 border border-cyan-400/30 text-[10px] font-semibold text-cyan-200 hover:bg-cyan-500/30 transition-colors" data-q="Contact">Hire / Contact</button>
+      </div>
+
+      <form id="ai-chat-form" class="p-2.5 border-t border-white/10 flex items-center gap-2 bg-[#070810]/80">
+        <input id="ai-chat-input" type="text" placeholder="Ask a question..." class="flex-1 h-9 px-3 rounded-xl bg-white/[0.05] border border-white/10 text-xs text-text-pure placeholder-text-muted focus:border-accent-electric focus:outline-none" />
+        <button type="submit" aria-label="Send question" class="h-9 px-3.5 rounded-xl bg-gradient-to-r from-purple-500 to-cyan-500 text-white text-xs font-bold hover:brightness-110 transition-all shrink-0">Ask</button>
+      </form>
+    </div>
+
+    <button id="ai-toggle-btn" type="button" aria-label="Open AI Assistant" aria-expanded="false" class="group h-12 px-4 rounded-full bg-gradient-to-r from-purple-600 via-indigo-600 to-cyan-500 text-white shadow-[0_10px_30px_rgba(124,58,237,0.45)] hover:shadow-[0_12px_36px_rgba(34,211,238,0.45)] hover:scale-105 active:scale-95 transition-all duration-300 flex items-center gap-2">
+      <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg>
+      <span class="font-display text-xs font-bold tracking-wide">AI Assistant</span>
+    </button>
+  </div>
+  <script>
 
 
+  
+
+    // Bottom-Right AI Portfolio Assistant
+    const aiToggleBtn = document.getElementById('ai-toggle-btn');
+    const aiChatPanel = document.getElementById('ai-chat-panel');
+    const aiCloseBtn = document.getElementById('ai-close-btn');
+    const aiMessages = document.getElementById('ai-messages');
+    const aiChatForm = document.getElementById('ai-chat-form');
+    const aiChatInput = document.getElementById('ai-chat-input');
+
+    function setAiOpen(open) {
+      if (!aiChatPanel || !aiToggleBtn) return;
+      aiChatPanel.style.display = open ? 'flex' : 'none';
+      aiToggleBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      if (open && aiChatInput) aiChatInput.focus();
+    }
+
+    function getAiReply(q) {
+      const text = q.toLowerCase();
+      if (text.includes('resume') || text.includes('cv') || text.includes('download')) {
+        return 'You can download the official PDF resume (<strong>Gyanendra_Luwangcha_Resume.pdf</strong>) directly from the <strong>Download Resume</strong> button in the Hero or Resume section.';
+      }
+      if (text.includes('skill') || text.includes('tool') || text.includes('software') || text.includes('figma') || text.includes('photoshop')) {
+        return 'Core expertise includes <strong>Graphic Design, UI/UX Design, Brand Identity, Social Media, and Visual Communication</strong> using <strong>Adobe Photoshop, Illustrator, Figma, Adobe XD, Canva, Premiere Pro &amp; Filmora</strong>.';
+      }
+      if (text.includes('exp') || text.includes('work') || text.includes('oncquest') || text.includes('akoimart') || text.includes('year')) {
+        return 'Gyanendra has <strong>4 years of creative experience</strong>: currently <strong>Senior Graphic Designer at Oncquest Laboratories Ltd.</strong> (2024–Present, Gurugram) and previously <strong>Web Coordinator / Web Designer at Akoimart</strong> (2022–2024).';
+      }
+      if (text.includes('contact') || text.includes('hire') || text.includes('email') || text.includes('phone') || text.includes('call')) {
+        return 'Reach out via the Contact form below, email <strong>gyanendraluwangcha@gmail.com</strong>, or call <strong>+91-8837495477</strong>. Available for full-time roles and freelance projects!';
+      }
+      if (text.includes('project') || text.includes('portfolio') || text.includes('healthcare') || text.includes('ui')) {
+        return 'The portfolio features <strong>21 curated projects</strong> spanning Healthcare &amp; Medical campaigns, Social Media creatives, Branding &amp; Identity, Brochures &amp; Print, UI/UX &amp; Web interfaces, and 3D Motion visuals.';
+      }
+      return 'Gyanendra Luwangcha is a <strong>Graphic Designer &amp; UI/UX Designer</strong> in Gurugram with 4 years of experience across healthcare branding, print collateral, and Figma interfaces. Ask about his <strong>experience, skills, projects, resume, or contact</strong>!';
+    }
+
+    function appendAiMessage(text, isUser) {
+      if (!aiMessages) return;
+      const div = document.createElement('div');
+      div.className = isUser
+        ? 'self-end max-w-[85%] rounded-2xl rounded-tr-sm bg-gradient-to-r from-purple-600/80 to-indigo-600/80 px-3.5 py-2 text-white'
+        : 'self-start max-w-[88%] rounded-2xl rounded-tl-sm bg-white/[0.06] border border-white/10 px-3.5 py-2.5 text-text-pure';
+      if (isUser) div.textContent = text;
+      else div.innerHTML = text;
+      aiMessages.appendChild(div);
+      aiMessages.scrollTop = aiMessages.scrollHeight;
+    }
+
+    if (aiToggleBtn && aiChatPanel) {
+      aiToggleBtn.addEventListener('click', () => setAiOpen(aiChatPanel.style.display === 'none' || !aiChatPanel.style.display));
+      if (aiCloseBtn) aiCloseBtn.addEventListener('click', () => setAiOpen(false));
+      document.querySelectorAll('.ai-quick-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const q = btn.dataset.q || btn.textContent;
+          appendAiMessage(q, true);
+          setTimeout(() => appendAiMessage(getAiReply(q), false), 180);
+        });
+      });
+      if (aiChatForm) {
+        aiChatForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const q = (aiChatInput.value || '').trim();
+          if (!q) return;
+          appendAiMessage(q, true);
+          aiChatInput.value = '';
+          setTimeout(() => appendAiMessage(getAiReply(q), false), 180);
+        });
+      }
+    }
   </script>
 </body>
 </html>
